@@ -23,21 +23,22 @@ export default function App() {
 
   // Update page title based on path
   useEffect(() => {
-    if (currentPath === '/') {
+    const route = currentPath.toLowerCase();
+    if (route === '/') {
       document.title = 'Jamainus Safaris - Discover the Soul of Africa | Mbale Uganda';
-    } else if (currentPath === '/itineraries') {
+    } else if (route === '/itineraries') {
       document.title = 'Safaris & Itineraries | Jamainus Safaris';
-    } else if (currentPath === '/pillars') {
+    } else if (route === '/pillars') {
       document.title = 'Our Four Pillars of Tourism | Jamainus Safaris';
-    } else if (currentPath === '/destinations') {
+    } else if (route === '/destinations') {
       document.title = 'Geographic Vision & East Africa Circuits | Jamainus Safaris';
-    } else if (currentPath === '/about') {
+    } else if (route === '/about') {
       document.title = 'About Us, Vision & Responsible Tourism | Jamainus Safaris';
-    } else if (currentPath === '/charity') {
+    } else if (route === '/charity') {
       document.title = 'Jamainus Charity Foundation Ltd | A Chance to Make a Difference';
-    } else if (currentPath === '/custom-safari') {
+    } else if (route === '/custom-safari') {
       document.title = 'Tailor-Made Safari Planner | Jamainus Safaris';
-    } else if (currentPath === '/contact') {
+    } else if (route === '/contact') {
       document.title = 'Contact Us | Jamainus Safaris Mbale Uganda';
     }
   }, [currentPath]);
@@ -53,7 +54,9 @@ export default function App() {
 
   // Render webpage matching current URL path
   const renderCurrentPage = () => {
-    if (currentPath === '/' || currentPath === '') {
+    const route = currentPath.toLowerCase();
+
+    if (route === '/' || route === '') {
       return (
         <HomePage
           onNavigate={navigate}
@@ -62,7 +65,7 @@ export default function App() {
       );
     }
 
-    if (currentPath === '/itineraries') {
+    if (route === '/itineraries') {
       return (
         <ItinerariesPage
           onNavigate={navigate}
@@ -71,8 +74,8 @@ export default function App() {
       );
     }
 
-    if (currentPath.startsWith('/itinerary/')) {
-      const id = currentPath.replace('/itinerary/', '');
+    if (route.startsWith('/itinerary/')) {
+      const id = currentPath.slice('/itinerary/'.length);
       return (
         <ItineraryDetailPage
           itineraryId={id}
@@ -82,7 +85,7 @@ export default function App() {
       );
     }
 
-    if (currentPath === '/pillars') {
+    if (route === '/pillars') {
       return (
         <PillarsPage
           onNavigate={navigate}
@@ -91,7 +94,7 @@ export default function App() {
       );
     }
 
-    if (currentPath === '/destinations') {
+    if (route === '/destinations') {
       return (
         <DestinationsPage
           onNavigate={navigate}
@@ -100,7 +103,7 @@ export default function App() {
       );
     }
 
-    if (currentPath === '/about') {
+    if (route === '/about') {
       return (
         <AboutPage
           onNavigate={navigate}
@@ -108,7 +111,7 @@ export default function App() {
       );
     }
 
-    if (currentPath === '/charity') {
+    if (route === '/charity') {
       return (
         <CharityPage
           onNavigate={navigate}
@@ -116,7 +119,7 @@ export default function App() {
       );
     }
 
-    if (currentPath === '/custom-safari') {
+    if (route === '/custom-safari') {
       return (
         <CustomSafariPage
           onNavigate={navigate}
@@ -124,7 +127,7 @@ export default function App() {
       );
     }
 
-    if (currentPath === '/contact') {
+    if (route === '/contact') {
       return (
         <ContactPage
           onNavigate={navigate}
